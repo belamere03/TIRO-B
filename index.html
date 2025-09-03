@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Tiro - Premium Task Manager</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <meta name="theme-color" content="#3B82F6">
+</head>
+<body>
+    <!-- Enhanced Cursor -->
+    <div class="cursor"></div>
+    <div class="cursor-follower"></div>
+
+    <!-- Enhanced Animated Background -->
+    <div class="bg-animation">
+        <div class="floating-orb orb-1"></div>
+        <div class="floating-orb orb-2"></div>
+        <div class="floating-orb orb-3"></div>
+        <div class="floating-orb orb-4"></div>
+        <div class="particle-system">
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+        </div>
+        <div class="grid-overlay"></div>
+        <div class="noise-overlay"></div>
+        <div class="gradient-morph"></div>
+    </div>
+
+    <!-- Header with Enhanced Design -->
+    <header class="header" data-scroll-trigger>
+        <div class="header-content">
+            <div class="app-title">
+                <div class="title-container">
+                    <span class="title-text">Tiro</span>
+                    <div class="title-accent">
+                        <span class="title-icon">💎</span>
+                        <div class="title-sparkle">✨</div>
+                    </div>
+                    <div class="title-glow"></div>
+                    <div class="title-wave"></div>
+                </div>
+                <!--<div class="subtitle">Premium Task Management</div>
+                <div class="subtitle-enhanced">Experience productivity reimagined</div>-->
+            </div>
+            <div class="header-controls">
+                <div class="quick-stats enhanced-stats">
+                    <div class="stat-card-mini">
+                        <span class="stat-number" id="header-total">0</span>
+                        <span class="stat-text">Active Tasks</span>
+                        <div class="stat-pulse"></div>
+                    </div>
+                    <div class="stat-card-mini">
+                        <span class="stat-number" id="header-completed">0</span>
+                        <span class="stat-text">Completed</span>
+                        <div class="stat-pulse"></div>
+                    </div>
+                </div>
+                <button class="theme-toggle premium-btn magnetic-btn" onclick="toggleTheme()" aria-label="Toggle theme">
+                    <span class="theme-icon">🌙</span>
+                    <div class="btn-ripple"></div>
+                    <div class="btn-aurora"></div>
+                </button>
+                <button class="settings-btn premium-btn magnetic-btn" onclick="openSettings()" aria-label="Settings">
+                    <span class="settings-icon">⚙️</span>
+                    <div class="btn-ripple"></div>
+                    <div class="btn-aurora"></div>
+                </button>
+            </div>
+        </div>
+        <div class="header-glow"></div>
+    </header>
+
+    <!-- Floating Action Button -->
+    <div class="fab-container">
+        <button class="fab main-fab magnetic-btn" onclick="focusTaskInput()">
+            <span class="fab-icon">+</span>
+            <div class="fab-ripple"></div>
+            <div class="fab-glow"></div>
+        </button>
+        <div class="fab-tooltip">Quick Add Task (Ctrl+N)</div>
+    </div>
+
+    <!-- Main App Container with Enhanced Layout -->
+    <div class="app-container">
+        <div id="app" class="app-content" data-scroll-trigger>
+            <!-- Task List Column with Enhanced Design -->
+            <div class="task-section" data-scroll-trigger>
+                <div id="task-list" class="glass-panel premium-panel task-list enhanced-panel" ondrop="drop(event)" ondragover="allowDrop(event)">
+                    <div class="panel-header">
+                        <h2 class="section-title">
+                            <span class="title-icon animated-icon">📋</span>
+                            <span>Active Tasks</span>
+                            <div class="title-decoration morphing-line"></div>
+                            <div class="title-count" id="active-count">0</div>
+                        </h2>
+                        <div class="header-actions">
+                            <button class="icon-btn magnetic-btn" onclick="sortTasks()" title="Sort tasks">
+                                <span class="sort-icon">⚡</span>
+                                <div class="btn-tooltip">Sort Tasks</div>
+                            </button>
+                            <button class="icon-btn magnetic-btn" onclick="clearCompleted()" title="Clear completed">
+                                <span>🗑️</span>
+                                <div class="btn-tooltip">Clear Completed</div>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="task-stats premium-stats enhanced-stats">
+                        <div class="stat-card hoverable-card">
+                            <div class="stat-icon animated-stat-icon">📊</div>
+                            <div class="stat-content">
+                                <span class="stat-label">Total Tasks</span>
+                                <span class="stat-value animated-counter" id="total-tasks">0</span>
+                            </div>
+                            <div class="stat-progress">
+                                <div class="progress-bar animated-progress" id="progress-bar"></div>
+                                <div class="progress-glow"></div>
+                            </div>
+                            <div class="card-shimmer"></div>
+                        </div>
+                        <div class="stat-card hoverable-card">
+                            <div class="stat-icon animated-stat-icon">✨</div>
+                            <div class="stat-content">
+                                <span class="stat-label">Completed</span>
+                                <span class="stat-value animated-counter" id="completed-tasks">0</span>
+                            </div>
+                            <div class="completion-ring enhanced-ring">
+                                <svg viewBox="0 0 36 36" class="circular-chart">
+                                    <defs>
+                                        <linearGradient id="progressGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                            <stop offset="0%" style="stop-color:var(--primary-color)"/>
+                                            <stop offset="100%" style="stop-color:var(--accent-color)"/>
+                                        </linearGradient>
+                                    </defs>
+                                    <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                                    <path class="circle animated-circle" id="completion-circle" stroke="url(#progressGradient)" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                                </svg>
+                                <div class="completion-percentage" id="completion-percentage">0%</div>
+                            </div>
+                            <div class="card-shimmer"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="tasks-container">
+                        <ul id="tasks" class="task-list-enhanced"></ul>
+                        <div class="task-list-footer enhanced-footer">
+                            <div class="productivity-tip morphing-tip">
+                                <span class="tip-icon animated-tip-icon">💡</span>
+                                <span class="tip-text" id="dynamic-tip">Focus on high priority tasks first!</span>
+                                <div class="tip-glow"></div>
+                            </div>
+                            <div class="progress-indicator">
+                                <div class="progress-dots">
+                                    <div class="dot active"></div>
+                                    <div class="dot"></div>
+                                    <div class="dot"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Enhanced Add Task Column -->
+            <div class="input-section" data-scroll-trigger>
+                <div id="add-task" class="glass-panel premium-panel add-task-panel enhanced-panel sticky-panel">
+                    <div class="panel-header">
+                        <h2 class="section-title">
+                            <span class="title-icon animated-icon">✨</span>
+                            <span>Create Task</span>
+                            <div class="title-decoration morphing-line"></div>
+                        </h2>
+                        <div class="quick-actions-toggle">
+                            <button class="toggle-btn" onclick="toggleQuickActions()">
+                                <span class="toggle-icon">🎯</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <form class="task-form enhanced-form" onsubmit="return false;">
+                        <div class="input-group floating-label enhanced-input">
+                            <input type="text" id="task-name" class="premium-input morphing-input" placeholder=" " maxlength="100" required>
+                            <label for="task-name" class="input-label floating-label-text">Task Name</label>
+                            <div class="input-decoration animated-decoration"></div>
+                            <div class="input-glow"></div>
+                        </div>
+                        
+                        <div class="input-group enhanced-priority">
+                            <label class="input-label priority-label">Priority Level</label>
+                            <div class="priority-selector enhanced-selector">
+                                <input type="radio" name="priority" value="low" id="priority-low" checked>
+                                <label for="priority-low" class="priority-option priority-low-label magnetic-btn">
+                                    <span class="priority-dot animated-dot"></span>
+                                    <span class="priority-text">Low</span>
+                                    <span class="priority-desc">Normal tasks</span>
+                                    <div class="priority-glow"></div>
+                                </label>
+                                
+                                <input type="radio" name="priority" value="medium" id="priority-medium">
+                                <label for="priority-medium" class="priority-option priority-medium-label magnetic-btn">
+                                    <span class="priority-dot animated-dot"></span>
+                                    <span class="priority-text">Medium</span>
+                                    <span class="priority-desc">Important</span>
+                                    <div class="priority-glow"></div>
+                                </label>
+                                
+                                <input type="radio" name="priority" value="high" id="priority-high">
+                                <label for="priority-high" class="priority-option priority-high-label magnetic-btn">
+                                    <span class="priority-dot animated-dot"></span>
+                                    <span class="priority-text">High</span>
+                                    <span class="priority-desc">Urgent</span>
+                                    <div class="priority-glow"></div>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="input-group floating-label enhanced-input">
+                            <input type="date" id="due-date" class="premium-input date-input morphing-input">
+                            <label for="due-date" class="input-label floating-label-text">Due Date (Optional)</label>
+                            <div class="input-decoration animated-decoration"></div>
+                            <div class="input-glow"></div>
+                        </div>
+                        
+                        <button type="button" class="add-btn premium-cta enhanced-cta magnetic-btn" onclick="addTask()">
+                            <span class="btn-content">
+                                <span class="btn-icon spinning-icon">+</span>
+                                <span class="btn-text">Create Task</span>
+                            </span>
+                            <div class="btn-glow animated-glow"></div>
+                            <div class="btn-ripple"></div>
+                            <div class="btn-particles"></div>
+                        </button>
+                    </form>
+                    
+                    <div class="quick-actions enhanced-quick-actions" id="quick-actions">
+                        <div class="quick-actions-header">
+                            <span class="quick-title">Quick Templates</span>
+                            <div class="quick-indicator"></div>
+                        </div>
+                        <div class="quick-grid">
+                            <button class="quick-btn enhanced-quick-btn magnetic-btn" onclick="addQuickTask('Meeting prep')">
+                                <span class="quick-icon">📅</span>
+                                <span class="quick-text">Meeting</span>
+                                <div class="quick-glow"></div>
+                            </button>
+                            <button class="quick-btn enhanced-quick-btn magnetic-btn" onclick="addQuickTask('Code review')">
+                                <span class="quick-icon">💻</span>
+                                <span class="quick-text">Review</span>
+                                <div class="quick-glow"></div>
+                            </button>
+                            <button class="quick-btn enhanced-quick-btn magnetic-btn" onclick="addQuickTask('Follow up')">
+                                <span class="quick-icon">📞</span>
+                                <span class="quick-text">Follow-up</span>
+                                <div class="quick-glow"></div>
+                            </button>
+                            <button class="quick-btn enhanced-quick-btn magnetic-btn" onclick="addQuickTask('Design review')">
+                                <span class="quick-icon">🎨</span>
+                                <span class="quick-text">Design</span>
+                                <div class="quick-glow"></div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Enhanced Modals -->
+    <div id="task-details-modal" class="modal premium-modal enhanced-modal">
+        <div class="modal-backdrop animated-backdrop" onclick="closeModal()"></div>
+        <div class="modal-content glass-panel premium-panel enhanced-modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">
+                    <span class="modal-icon animated-icon">📝</span>
+                    Task Details
+                    <div class="modal-title-glow"></div>
+                </h2>
+                <button class="modal-close premium-btn magnetic-btn" onclick="closeModal()" aria-label="Close modal">
+                    <span class="close-icon">×</span>
+                    <div class="btn-ripple"></div>
+                    <div class="btn-aurora"></div>
+                </button>
+            </div>
+            <div class="modal-body enhanced-modal-body">
+                <div id="modal-content" class="modal-details"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="remove-task-modal" class="modal premium-modal enhanced-modal">
+        <div class="modal-backdrop animated-backdrop" onclick="closeRemoveModal()"></div>
+        <div class="modal-content glass-panel premium-panel enhanced-modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">
+                    <span class="modal-icon animated-icon warning-icon">⚠️</span>
+                    Confirm Removal
+                    <div class="modal-title-glow warning-glow"></div>
+                </h2>
+                <button class="modal-close premium-btn magnetic-btn" onclick="closeRemoveModal()" aria-label="Close modal">
+                    <span class="close-icon">×</span>
+                    <div class="btn-ripple"></div>
+                    <div class="btn-aurora"></div>
+                </button>
+            </div>
+            <div class="modal-body enhanced-modal-body">
+                <div class="warning-content enhanced-warning">
+                    <div class="warning-icon-large">🗑️</div>
+                    <p class="modal-text">Are you sure you want to remove this task? This action cannot be undone.</p>
+                    <div class="warning-particles"></div>
+                </div>
+                <div class="modal-actions enhanced-actions">
+                    <button class="btn-secondary premium-btn magnetic-btn" onclick="closeRemoveModal()">
+                        <span>Cancel</span>
+                        <div class="btn-ripple"></div>
+                    </button>
+                    <button class="btn-danger premium-btn magnetic-btn" onclick="removeTaskConfirmed()">
+                        <span>Remove Task</span>
+                        <div class="btn-ripple"></div>
+                        <div class="danger-glow"></div>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="modal premium-modal enhanced-modal">
+        <div class="modal-backdrop animated-backdrop" onclick="closeSettings()"></div>
+        <div class="modal-content glass-panel premium-panel enhanced-modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">
+                    <span class="modal-icon animated-icon">⚙️</span>
+                    Settings
+                    <div class="modal-title-glow"></div>
+                </h2>
+                <button class="modal-close premium-btn magnetic-btn" onclick="closeSettings()" aria-label="Close modal">
+                    <span class="close-icon">×</span>
+                    <div class="btn-ripple"></div>
+                    <div class="btn-aurora"></div>
+                </button>
+            </div>
+            <div class="modal-body enhanced-modal-body">
+                <div class="settings-content">
+                    <div class="setting-group">
+                        <label class="setting-label">Animation Speed</label>
+                        <div class="setting-control">
+                            <input type="range" id="animation-speed" min="0.5" max="2" step="0.1" value="1" class="setting-slider">
+                            <span class="setting-value">1x</span>
+                        </div>
+                    </div>
+                    <div class="setting-group">
+                        <label class="setting-label">Reduced Motion</label>
+                        <div class="setting-control">
+                            <input type="checkbox" id="reduced-motion" class="setting-toggle">
+                            <label for="reduced-motion" class="toggle-label"></label>
+                        </div>
+                    </div>
+                    <div class="setting-group">
+                        <label class="setting-label">Auto Theme</label>
+                        <div class="setting-control">
+                            <input type="checkbox" id="auto-theme" class="setting-toggle">
+                            <label for="auto-theme" class="toggle-label"></label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Enhanced Loading Overlay -->
+    <div id="loading-overlay" class="loading-overlay enhanced-loading">
+        <div class="loading-content">
+            <div class="loading-spinner enhanced-spinner">
+                <div class="spinner-ring ring-1"></div>
+                <div class="spinner-ring ring-2"></div>
+                <div class="spinner-ring ring-3"></div>
+                <div class="spinner-center">💎</div>
+            </div>
+            <p class="loading-text animated-loading-text">Loading your premium experience...</p>
+            <div class="loading-progress">
+                <div class="progress-line"></div>
+            </div>
+        </div>
+        <div class="loading-particles">
+            <div class="loading-particle"></div>
+            <div class="loading-particle"></div>
+            <div class="loading-particle"></div>
+        </div>
+    </div>
+
+    <!-- Notification Container -->
+    <div id="notification-container" class="notification-container"></div>
+
+    <!-- Keyboard Shortcuts Help -->
+    <div class="shortcuts-hint">
+        <span class="shortcut-text">Press <kbd>?</kbd> for shortcuts</span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
